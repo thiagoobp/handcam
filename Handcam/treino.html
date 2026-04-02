@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8" />
+<title>Treino</title>
+<link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+<header>
+<h1 id="titulo">Treino</h1>
+</header>
+
+<h2>Pontuação: <span id="pontuacaoAlfabeto">0</span></h2>
+
+<main>
+<div class="camera-container">
+  <video id="webcam" autoplay playsinline></video>
+  <canvas id="output_canvas"></canvas>
+</div>
+
+<div class="controls">
+  <button id="webcamButton">ATIVAR WEBCAM</button>
+  <p id="recognizedGesture">Gesto detectado: -</p>
+</div>
+</main>
+
+<script>
+function getLetraAtiva() {
+  const params = new URLSearchParams(window.location.search);
+  return params.get('letra');
+}
+
+const LETRA_ATIVA = getLetraAtiva() || '-';
+window.LETRA_ATIVA = LETRA_ATIVA;
+
+document.getElementById('titulo').innerText =
+  `Treino da letra ${LETRA_ATIVA}`;
+</script>
+
+<!-- MediaPipe -->
+<script src="https://cdn.jsdelivr.net/npm/@mediapipe/hands/hands.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@mediapipe/camera_utils/camera_utils.js"></script>
+
+<!-- Script principal -->
+<script src="js/alfabeto.js"></script>
+
+</body>
+</html>
