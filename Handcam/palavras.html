@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8" />
+  <title>VLibras com Enter</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #d9dbdc;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-start;
+      height: 100vh;
+      margin: 0;
+      padding: 20px;
+      gap: 15px;
+    }
+
+    input[type="text"] {
+      width: 300px;
+      padding: 12px 15px;
+      font-size: 18px;
+      border-radius: 25px;
+      border: 2px solid #88a7bf;
+      outline: none;
+      text-align: center;
+    }
+
+    #lista-palavras {
+      margin-top: 20px;
+      width: 320px;
+      max-height: 40vh;
+      overflow-y: auto;
+      background: white;
+      border-radius: 12px;
+      padding: 15px;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.15);
+      font-size: 18px;
+      color: #23518b;
+      user-select: none;
+    }
+
+    #lista-palavras div {
+      padding: 6px 10px;
+      border-bottom: 1px solid #ddd;
+    }
+
+    #lista-palavras div:last-child {
+      border-bottom: none;
+      font-weight: 700;
+      color: #113366;
+    }
+
+    /* Elemento invisível para VLibras ler */
+    #texto-para-traduzir {
+      position: fixed;
+      left: -9999px;
+      top: 50%;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      outline: none;
+    }
+
+    [vw] {
+      position: fixed !important;
+      bottom: 20px !important;
+      right: 20px !important;
+      top: auto !important;
+      left: auto !important;
+      transform: none !important;
+      z-index: 9999;
+    }
+  </style>
+</head>
+<body>
+
+  <input type="text" id="inputTexto" placeholder="Digite a palavra ou frase" autocomplete="off" />
+
+  <div id="lista-palavras" aria-live="polite" role="list" aria-label="Lista de palavras traduzidas"></div>
+
+  <div id="texto-para-traduzir" tabindex="0" aria-live="polite" role="region"></div>
+
+  <!-- VLibras -->
+  <div vw class="enabled">
+    <div vw-access-button class="active"></div>
+    <div vw-plugin-wrapper>
+      <div class="vw-plugin-top-wrapper"></div>
+    </div>
+  </div>
+
+  <script src="https://vlibras.gov.br/app/vlibras-plugin.js"></script>
+  <script>
+    new window.VLibras.Widget('https://vlibras.gov.br/app');
+
+    function enviarTexto() {
+      const input = document.getElementById("inputTexto");
+      const texto = input.value.trim();
+      if (!texto) {
+        return;
+      }
+
+      // Adiciona à lista visível
+      const lista = document.getElementById("lista-palavras");
+      const novoItem = document.createElement("div");
+      novoItem.textContent = texto;
+      lista.appendChild(novoItem);
+
+      // Atualiza o elemento invisível para VLibras
+      const display = document.getElementById("texto-para-traduzir");
+      display.textContent = texto;
+
+      // Foco e seleção para VLibras ler
+      display.focus();
+      if (window.getSelection) {
+        const selection = window.getSelection();
+        const range = document.createRange();
+        range.selectNodeContents(display);
+        selection.removeAllRanges();
+        selection.addRange(range);
+      }
+
+      // Limpa e foca novamente no input
+      input.value = "";
+      input.focus();
+
+      // Scroll automático para último item
+      lista.scrollTop = lista.scrollHeight;
+    }
+
+    // Evento de teclado: Enter envia a palavra
+    const inputField = document.getElementById("inputTexto");
+    inputField.addEventListener("keydown", function(event) {
+      if (event.key === "Enter") {
+        event.preventDefault(); // previne envio de formulário
+        enviarTexto();
+      }
+    });
+  </script>
+
+</body>
+</html>
