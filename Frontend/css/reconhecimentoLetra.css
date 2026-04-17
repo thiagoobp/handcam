@@ -1,0 +1,244 @@
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Roboto, Arial, sans-serif;
+            height: 100vh;
+            overflow: hidden;
+            background: #e6e6e6;
+        }
+
+        /* ===== TOPBAR ===== */
+        .topbar {
+            height: 80px;
+            background: #8fb3c7;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 5%;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+            position: relative;
+            z-index: 100;
+        }
+
+        .logo-container {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            
+        }
+        .logoimg{
+            max-height: 170px;
+            margin-right: -12%;
+            margin-top: 20px;
+            
+        }
+        .logocenter{
+            margin-bottom: 100px;
+            height:600px;
+            width: 300px;
+            margin-right: -35%;
+        }
+
+
+        .logo-placeholder {
+            width: 50px;
+            height: 50px;
+            background: white;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #1e6fa8;
+            font-size: 24px;
+            font-weight: bold;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+
+        .logo-text {
+            font-size: 26px;
+            font-weight: 700;
+            color: #1e3b4f;
+            letter-spacing: -0.5px;
+        }
+        .logo-text span {
+            color: #1e6fa8;
+            font-weight: 800;
+        }
+
+        .menu a {
+            margin-left: 32px;
+            text-decoration: none;
+            color: #1e3b4f;
+            font-weight: 500;
+            font-size: 1.05rem;
+            transition: 0.2s;
+            border-bottom: 2px solid transparent;
+            padding-bottom: 4px;
+        }
+        .menu a:hover {
+            border-bottom-color: #1e6fa8;
+            color: #0a2a3a;
+        }
+        .hero {
+            position: relative;
+            height: calc(100vh - 80px);
+            background: #e6e6e6;
+            overflow: hidden;
+            margin-left:0%;
+        }
+
+        /* Diagonal clara (lado esquerdo) - CORRIGIDA para não sobrepor */
+        .hero::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 65%;
+            height: 100%;
+            background: #f4f4f4;
+            clip-path: polygon(0 0, 100% 0, 70% 100%, 0% 100%);
+            z-index: 1;
+        }
+
+        /* Onda azul inferior */
+        .hero::after {
+            content: "";
+            position: absolute;
+            bottom: -150px;
+            left: -10%;
+            width: 120%;
+            height: 350px;
+            background: #8fb3c7;
+            border-radius: 50% 50% 0 0;
+            opacity: 0.25;
+            z-index: 0;
+        }
+     
+body {
+font-family: Arial, sans-serif;
+background: #f4f6f8;
+margin: 0;
+text-align: center;
+}
+
+header {
+background: #1e293b;
+color: white;
+padding: 20px;
+z-index: 2;
+position: relative;
+}
+#titulo{
+    z-index: 2;
+    position: relative;
+}
+#pontuacaoAlfabeto{
+    z-index: 2;
+    position: relative;
+}
+.hero h2{
+    z-index: 2;
+    position: relative;
+}
+.letras a {
+display: inline-block;
+margin: 10px;
+padding: 20px;
+background: #2563eb;
+color: white;
+text-decoration: none;
+font-size: 24px;
+border-radius: 10px;
+z-index: 2;
+position: relative;
+}
+
+.camera-container {
+position: relative;
+width: 100%;
+max-width: 480px;
+margin: 20px auto;
+background: #131313;
+border-radius: 10px;
+overflow: hidden;
+z-index: 2;
+position: relative;
+}
+
+#webcam {
+display: none;
+z-index: 2;
+position: relative;
+}
+
+#output_canvas {
+display: block;
+width: 100%;
+max-width: 480px;
+height: auto;
+border-radius: 20px;
+margin: 20px auto;
+background: #000;
+z-index: 2;
+position: relative;
+}
+
+video, canvas {
+width: 100%;
+max-width: 480px;
+border-radius: 10px;
+margin-top: 10px;
+z-index: 2;
+position: relative;
+}
+
+#status {
+font-size: 20px;
+margin-top: 10px;
+z-index: 2;
+position: relative;
+}
+
+#recognizedGesture {
+font-size: 18px;
+margin: 15px 0;
+font-weight: bold;
+z-index: 2;
+position: relative;
+}
+
+.controls {
+margin-top: 20px;
+z-index: 2;
+position: relative;
+}
+
+button {
+padding: 10px 20px;
+font-size: 16px;
+margin-top: 10px;
+background: #2563eb;
+color: white;
+border: none;
+border-radius: 5px;
+cursor: pointer;z-index: 2;
+position: relative;
+}
+
+button:hover {
+background: #1d4ed8;
+}
+
+button:active {
+background: #1e40af;
+}
+#video, #canvas{
+  transform: none;
+  z-index: 2;
+position: relative;
+}

@@ -1,0 +1,104 @@
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Roboto, Arial, sans-serif;
+            height: 100vh;
+            overflow: hidden;
+            background: #e6e6e6;
+        }
+    .hero {
+            position: relative;
+            height: calc(100vh - 80px);
+            background: #e6e6e6;
+            overflow: hidden;
+            margin-left:-20%;
+        }
+
+        /* Diagonal clara (lado esquerdo) - CORRIGIDA para não sobrepor */
+        .hero::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 65%;
+            height: 100%;
+            background: #f4f4f4;
+            clip-path: polygon(0 0, 100% 0, 70% 100%, 0% 100%);
+            z-index: 1;
+        }
+
+        /* Onda azul inferior */
+        .hero::after {
+            content: "";
+            position: absolute;
+            bottom: -150px;
+            left: -10%;
+            width: 120%;
+            height: 350px;
+            background: #8fb3c7;
+            border-radius: 50% 50% 0 0;
+            opacity: 0.25;
+            z-index: 0;
+        }
+
+
+.topbar {
+            height: 80px;
+            background: #8fb3c7;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 0;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+            position: relative;
+            z-index: 100;
+            text-align: center;
+            margin: 0;
+        }
+        .menu h1{
+            text-align: center;
+            text-decoration: none;
+            color: #1e3b4f;
+            font-weight: 1500;
+            font-size: 2.05rem;
+            transition: 0.2s;
+            border-bottom: 2px solid transparent;
+            padding-bottom: 4px;
+        }
+        .btn-custom{
+            min-width: 400px;
+            padding: 24px 108px;
+            border-radius: 50px;
+            border: none;
+            background: #7fb2cf;
+            color: white;
+            font-weight: 600;
+            font-size: 1.1rem;
+            box-shadow: 8px 8px 0 #4d7b9a;
+            transition: 0.2s;
+            border: 1px solid rgba(255,255,255,0.2);
+            display: block;
+            margin-bottom: 60px;
+            margin-top: 100px;
+            margin-left: 13%;
+        }
+         .btn-custom:hover {
+            background: #6fa5c3;
+            transform: translate(2px, 2px);
+            box-shadow: 4px 4px 0 #4d7b9a;
+        }
+
+        .btn-group-custom-nivel {
+            display: block;
+            gap: 20px;
+            flex-wrap: wrap;
+            margin-top: 15px;
+            margin-left: 830px;
+            margin-bottom: 0px;
+            z-index: 2;
+            position: relative;
+        }
