@@ -6,14 +6,14 @@ const canvas = document.getElementById("output_canvas");
 const ctx = canvas.getContext("2d");
 const status = document.getElementById("recognizedGesture");
 
+// falta isso
 let pontuacaoPerguntas = 0;
-const alunoId = "thiago_teste"; // ID do aluno
 
 // Biblioteca de gestos
 let biblioteca = [];
 
 // Estado
-let modo = "pergunta";
+let pontosSessao = 0;
 let podeResponder = true;
 let verificandoResposta = false;
 let ultimoReconhecimento = 0;
@@ -258,31 +258,37 @@ async function enviarResposta(letra) {
             headers: { "Content-Type": "application/json" },
             body: JSON.stringify({ alunoId: alunoId, resposta: letra })
         });
+
         const dados = await res.json();
 
         if (dados.resultado === "correto") {
-            status.innerText = "✅ CORRETO! Gerando próxima...";
+
+            pontosSessao += 10; // pontos desta sessão
+
+            document.getElementById("pontuacaoPerguntas").innerText = pontosSessao;
+
+            status.innerText = "✅ CORRETO! +10 pontos";
             status.style.color = "green";
+
+            // 🔥 envia pro banco
+            await fetch("salvarPontos.php", {
+                method: "POST",
+                headers: {
+                    "Content-Type": "application/x-www-form-urlencoded"
+                },
+                    body: `pontos=10&alunoId=${alunoId}&modo=${modo}`            });
+
         } else {
-            status.innerText = "❌ ERROU! Tente o mesmo sinal novamente...";
+            status.innerText = "❌ ERROU!";
             status.style.color = "red";
         }
 
-        // Atualiza a pontuação na tela
-        if (dados.pontuacao !== undefined) {
-            document.getElementById("pontuacaoPerguntas").innerText = dados.pontuacao;
-        }
-
-        // ESPERA 3 segundos para o aluno ver o resultado e recarrega
         setTimeout(() => {
             carregarPergunta();
-        }, 3000);
+        }, 2000);
 
     } catch (err) {
-        console.error("Erro ao enviar resposta:", err);
+        console.error(err);
         status.innerText = "❌ Erro na verificação";
-        // Destrava o reconhecimento em caso de erro de rede
-        podeResponder = true;
-        verificandoResposta = false;
     }
 }

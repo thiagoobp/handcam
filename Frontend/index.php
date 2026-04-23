@@ -102,8 +102,10 @@ session_start();
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
 
     <!-- VLibras -->
-    <div vw class="enabled">
-        <div vw-access-button class="active"></div>
+      <div vw class="enabled">
+    <div vw-access-button class="active"></div>
+    <div vw-plugin-wrapper>
+        <div class="vw-plugin-top-wrapper"></div>
     </div>
 
     <script src="https://vlibras.gov.br/app/vlibras-plugin.js"></script>

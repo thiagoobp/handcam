@@ -112,43 +112,6 @@
                 greetingBubble.style.opacity = '0';
             });
             
-            // Botões também ativam o aceno
-            entrarBtn.addEventListener('mouseenter', function() {
-                if (!isWaving) {
-                    hand.style.transition = 'transform 0.2s';
-                    hand.style.transform = 'rotate(5deg) scale(1.05)';
-                }
-            });
-            
-            entrarBtn.addEventListener('mouseleave', function() {
-                if (!isWaving) {
-                    hand.style.transition = 'transform 0.3s';
-                    hand.style.transform = 'rotate(0deg) scale(1)';
-                }
-            });
-            
-            entrarBtn.addEventListener('click', function() {
-                waveHello();
-            });
-            
-            cadastrarBtn.addEventListener('mouseenter', function() {
-                if (!isWaving) {
-                    hand.style.transition = 'transform 0.2s';
-                    hand.style.transform = 'rotate(-5deg) scale(1.05)';
-                }
-            });
-            
-            cadastrarBtn.addEventListener('mouseleave', function() {
-                if (!isWaving) {
-                    hand.style.transition = 'transform 0.3s';
-                    hand.style.transform = 'rotate(0deg) scale(1)';
-                }
-            });
-            
-            cadastrarBtn.addEventListener('click', function() {
-                waveHello();
-            });
-            
             // Aceno automático após 2 segundos (saudação inicial)
             setTimeout(() => {
                 waveHello();

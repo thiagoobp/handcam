@@ -151,3 +151,7 @@ background: #1e40af;
 #video, #canvas{
   transform: none;
 }
+#letras, p {
+  position: relative; /* Para garantir que o conteúdo tenha uma camada própria */
+  z-index: 10; /* Aumente esse valor se necessário */
+}

@@ -10,6 +10,9 @@ if (!isset($_SESSION['id_user'])) {
 
 $id_user = $_SESSION['id_user'];
 ?>
+<script>
+const alunoId = "<?php echo $id_user; ?>";
+</script>
 
 <!DOCTYPE html>
 <html lang="pt-BR">
@@ -65,8 +68,7 @@ $id_user = $_SESSION['id_user'];
 
 <script>
     // 🔥 modo global usado no JS
-    const modo = "pergunta";
-
+const modo = "Perguntas";
     // 🔥 envia resultado pro PHP (integração com banco)
     function salvarTentativa(resultado, confianca = 0) {
 

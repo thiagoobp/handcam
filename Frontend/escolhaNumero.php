@@ -10,22 +10,32 @@ if (!isset($_SESSION['id_user'])) {
 
 $id_user = $_SESSION['id_user'];
 
-// busca nível do usuário no banco
+// pega nível do usuário
 $sql = "SELECT nivel FROM user WHERE id_user = ?";
 $stmt = $conn->prepare($sql);
 $stmt->bind_param("i", $id_user);
 $stmt->execute();
 $res = $stmt->get_result();
-
 $user = $res->fetch_assoc();
-$nivel = $user['nivel'] ?? 'facil';
-// busca aulas (letras) disponíveis baseado no nível
-$sql2 = "
-SELECT id_aula, nome
-FROM aula
-ORDER BY nome
-";
-$result = $conn->query($sql2);
+
+// mapa de nível
+$mapaNivel = [
+  1 => 'facil',
+  2 => 'medio',
+  3 => 'dificil'
+];
+$nivel = $mapaNivel[$user['nivel']] ?? 'facil';
+
+// pega pontos apenas do modo Números (id_modo = 2)
+$sql2 = "SELECT COALESCE(SUM(pontos),0) AS pontos_numero 
+         FROM pontos 
+         WHERE id_user = ? AND id_modo = 2";
+$stmt2 = $conn->prepare($sql2);
+$stmt2->bind_param("i", $id_user);
+$stmt2->execute();
+$res2 = $stmt2->get_result();
+$row2 = $res2->fetch_assoc();
+$pontosNumero = $row2['pontos_numero'] ?? 0;
 ?>
 <!DOCTYPE html>
 <html lang="pt-BR">
@@ -42,19 +52,20 @@ $result = $conn->query($sql2);
 </header>
 
 <main>
-<h2>Escolha um número</h2>
+<p>Pontos neste modo: <?php echo $pontosNumero; ?></p>
 
-<div class="letras">
-
-</div>
-
-<h2 id="tituloNivel"></h2>
-
-<div id="letras"></div></main>
+<div id="letras"></div>
+</main>
 
 <footer>
 <p>Projeto educacional – Libras & IA</p>
 </footer>
+
+<script>
+  const nivelAtual = "<?php echo $nivel; ?>";
+  const pontosNumeroModo = <?php echo $pontosNumero; ?>;
+</script>
+
 <script src="js/escolha_numeros.js"></script>
 
 </body>

@@ -127,7 +127,7 @@ fetch("salvarPontos.php", {
   headers: { "Content-Type": "application/json" },
   body: JSON.stringify({
     pontos: 10,
-    modo: "numeros"
+    modo: "Numeros"
   })
 })
         .then(r => r.json())

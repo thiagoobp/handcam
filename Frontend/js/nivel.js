@@ -1,4 +1,14 @@
-let pontos = 0;
+let pontos = {};
+
+// =====================
+// PEGAR MODO CORRETO (ESSENCIAL)
+// =====================
+function getModo() {
+  const urlModo = new URLSearchParams(window.location.search).get("modo");
+  const localModo = localStorage.getItem("modo");
+
+  return String(urlModo || localModo || "1");
+}
 
 // =====================
 // CARREGAR PONTOS
@@ -6,14 +16,13 @@ let pontos = 0;
 async function carregarPontos() {
   try {
     const res = await fetch("buscarPontos.php");
+    const text = await res.text();
 
-    const text = await res.text(); // 🔥 evita crash JSON
     let data;
-
     try {
       data = JSON.parse(text);
     } catch (e) {
-      console.error("Resposta inválida do PHP:", text);
+      console.error("Resposta inválida:", text);
       return;
     }
 
@@ -22,18 +31,20 @@ async function carregarPontos() {
       return;
     }
 
-    pontos = Number(data.pontos) || 0;
-    console.log("Pontos do banco:", pontos);
+    pontos = data;  // Agora `pontos` é um objeto
+
+    console.log("Pontos:", pontos);
 
     verificarDesbloqueio();
-
   } catch (err) {
-    console.error("Erro ao buscar pontos:", err);
+    console.error("Erro fetch:", err);
   }
 }
-
 // =====================
-// DESBLOQUEIO
+// DESBLOQUEIO (CORRIGIDO)
+// =====================
+// =====================
+// DESBLOQUEIO (CORRIGIDO)
 // =====================
 function verificarDesbloqueio() {
   const btnMedio = document.getElementById("btnMedio");
@@ -41,30 +52,48 @@ function verificarDesbloqueio() {
 
   if (!btnMedio || !btnDificil) return;
 
-  btnMedio.disabled = pontos < 100;
-  btnMedio.innerText = pontos < 100
-    ? "Médio 🔒 (100 pts)"
-    : "Médio";
+  const modo = getModo();  // Obtém o modo selecionado
+  const pontosModo = Number(pontos?.[modo] ?? 0);  // Acessa os pontos para o modo correto
 
-  btnDificil.disabled = pontos < 300;
-  btnDificil.innerText = pontos < 300
-    ? "Difícil 🔒 (300 pts)"
-    : "Difícil";
+  // Define as condições de desbloqueio por modo
+  let liberarMedio, liberarDificil;
+
+  if (modo == 1) {  // Modo 1 (Alfabeto)
+    liberarMedio = pontosModo >= 120;
+    liberarDificil = pontosModo >= 300;
+  } else if (modo == 2) {  // Modo 2 (Números)
+    liberarMedio = pontosModo >= 100;
+    liberarDificil = pontosModo >= 190;
+  }
+
+  // Atualiza o estado dos botões
+  btnMedio.disabled = !liberarMedio;
+  btnMedio.innerText = liberarMedio
+    ? "Médio"
+    : `Médio 🔒 (${Math.max(0, modo == 1 ? 120 - pontosModo : 100 - pontosModo)} pts restantes)`;
+
+  btnMedio.onclick = liberarMedio
+    ? () => irParaLetras("medio")
+    : () => alert("Complete os pontos do nível fácil primeiro!");
+
+  // Difícil
+  btnDificil.disabled = !liberarDificil;
+  btnDificil.innerText = liberarDificil
+    ? "Difícil"
+    : `Difícil 🔒 (${Math.max(0, modo == 1 ? 300 - pontosModo : 190 - pontosModo)} pts restantes)`;
+
+  btnDificil.onclick = liberarDificil
+    ? () => irParaLetras("dificil")
+    : () => alert("Complete o nível médio primeiro!");
 }
 
 // =====================
-// NAVEGAÇÃO POR MODO
+// NAVEGAÇÃO (CORRIGIDA)
 // =====================
 window.irParaLetras = function(nivel) {
   const nivelLimpo = (nivel || "").trim().toLowerCase();
 
-  const params = new URLSearchParams(window.location.search);
-
-  let modo = params.get("modo") ||
-             localStorage.getItem("modo") ||
-             "1";
-
-  modo = String(modo); // 🔥 padroniza
+  const modo = getModo();
 
   localStorage.setItem("nivelAtual", nivelLimpo);
   localStorage.setItem("modo", modo);
